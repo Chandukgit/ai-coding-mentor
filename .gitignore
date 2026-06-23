@@ -1,0 +1,25 @@
+# Environments & Credentials
+backend/.env
+.env
+.env.*
+
+# Python Virtual Environments
+backend/venv/
+venv/
+*.pyc
+__pycache__/
+
+# Node Dependencies & Builds
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Local Temporary Files & OS files
+temp_run/
+.DS_Store
+Thumbs.db
+
+# Typo folder
+"{backend"
+"{backend/"

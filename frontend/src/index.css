@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg-primary: #07090e;      /* Deep midnight space */
+  --bg-secondary: #0d111a;    /* Dark navy card base */
+  --bg-tertiary: #131924;     /* Lighter dark blue-gray */
+  --bg-card: #182030;         /* Card background */
+  --bg-hover: #222c40;        /* Hover state */
+  --border: #212d45;          /* Modern border color */
+  --border-subtle: #162031;   /* Subtle border */
+
+  --text-primary: #f0f3f9;    /* Clean white */
+  --text-secondary: #a3b3cc;  /* Soft cool-gray */
+  --text-muted: #62728f;      /* Slate muted gray */
+
+  --accent-blue: #38bdf8;     /* Cyber light-blue */
+  --accent-blue-hover: #0ea5e9;
+  --accent-green: #10b981;    /* Vibrant neon-green */
+  --accent-purple: #c084fc;   /* Cyber purple */
+  --accent-orange: #fb923c;   /* Solar orange */
+  --accent-red: #f87171;      /* Electric coral red */
+  --accent-cyan: #22d3ee;      /* Cyber cyan */
+
+  --action-explain: #38bdf8;
+  --action-bug: #f87171;
+  --action-optimize: #10b981;
+  --action-guide: #c084fc;
+
+  --glow-blue: 0 0 20px rgba(56, 189, 248, 0.2);
+  --glow-green: 0 0 20px rgba(16, 185, 129, 0.2);
+  --glow-purple: 0 0 20px rgba(192, 132, 252, 0.2);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Beautiful cyber scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+  border: 2px solid var(--bg-primary);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+}
+
+/* Glassmorphism card utility */
+.glass-panel {
+  background: rgba(13, 17, 26, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+/* Markdown Styles inside AI response */
+.markdown-body {
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  color: var(--text-primary);
+  font-weight: 700;
+  margin: 1.4em 0 0.6em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.markdown-body h1 {
+  font-size: 1.4em;
+  border-left: 3px solid var(--accent-blue);
+  padding-left: 8px;
+}
+.markdown-body h2 {
+  font-size: 1.2em;
+  border-left: 2px solid var(--accent-purple);
+  padding-left: 6px;
+}
+.markdown-body h3 {
+  font-size: 1.05em;
+  color: var(--accent-cyan);
+}
+.markdown-body p {
+  margin: 0.8em 0;
+  color: var(--text-secondary);
+}
+.markdown-body strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.markdown-body em {
+  color: var(--accent-purple);
+  font-style: italic;
+}
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 6px;
+  color: var(--accent-orange);
+}
+.markdown-body pre {
+  background: #090d13 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 1.2rem !important;
+  overflow-x: auto;
+  margin: 1em 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+.markdown-body pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-primary);
+  font-size: 0.88em;
+}
+.markdown-body ul, .markdown-body ol {
+  padding-left: 1.6em;
+  margin: 0.8em 0;
+}
+.markdown-body li {
+  margin: 0.4em 0;
+  color: var(--text-secondary);
+}
+.markdown-body li strong {
+  color: var(--text-primary);
+}
+.markdown-body blockquote {
+  border-left: 4px solid var(--accent-blue);
+  background: rgba(56, 189, 248, 0.05);
+  padding: 8px 14px;
+  border-radius: 0 8px 8px 0;
+  color: var(--text-secondary);
+  margin: 1em 0;
+}
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.2em 0;
+}
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.9em;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.markdown-body th {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-weight: 600;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.markdown-body td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.markdown-body tr:nth-child(even) td {
+  background: rgba(254, 254, 254, 0.02);
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+.spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
